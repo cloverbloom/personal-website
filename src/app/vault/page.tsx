@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
+
 import { LinkList } from "@/components/link-list";
 import { PageSection } from "@/components/page-section";
 import { checkIns } from "@/data/check-ins";
 
-export default function CheckInsPage() {
+export const metadata: Metadata = {
+  title: "vault",
+  description: "A personal archive of Garrett Nelson's check-ins.",
+};
+
+export default function VaultPage() {
   return (
-    <PageSection title="CHECK-INS">
+    <PageSection title="vault">
+      <p>A personal archive.</p>
+
       <p>Random video recordings from whenever I feel inspired.</p>
 
       <LinkList items={checkIns} />

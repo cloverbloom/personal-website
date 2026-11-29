@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-import { CloverbloomMark } from "@/components/cloverbloom-mark";
 import { SiteNav } from "@/components/site-nav";
 
 const geistSans = Geist({
@@ -17,7 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Garrett Nelson",
+  title: {
+    default: "garrett nelson",
+    template: "%s · garrett nelson",
+  },
   description: "Welcome!",
 };
 
@@ -29,7 +31,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <CloverbloomMark />
         <div className="container mx-auto p-8">
           <SiteNav />
           {children}

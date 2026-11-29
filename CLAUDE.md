@@ -25,6 +25,8 @@ This is Garrett Nelson's personal website: **Next.js 16 + React 19 + TypeScript*
 - **Motion**: `framer-motion`, used only for the homepage photo.
 - **Deployment**: Vercel. There is no Cloudflare or OpenNext adapter.
 
+The nav is home, youtube, newsletter, projects, and vault, in that order. Visible nav labels and page headings are lowercase in the source. Vault is a personal archive of check-ins, not a main section. `/journaling` stays on disk and out of the nav. `/check-ins` permanently redirects to `/vault`. `/emails` permanently redirects to `/newsletter`.
+
 ### Where to edit content
 
 Do not bury new links in page markup. Add them to the data file, then let the page render the list.
@@ -32,36 +34,41 @@ Do not bury new links in page markup. Add them to the data file, then let the pa
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout: fonts, nav, Cloverbloom mark
-│   ├── page.tsx                # Home copy
-│   ├── content/page.tsx        # Content I Like
-│   ├── check-ins/page.tsx      # Check-ins
+│   ├── layout.tsx              # Root layout: fonts, nav, title template
+│   ├── page.tsx                # Home copy and the Kit signup form
+│   ├── youtube/page.tsx        # Regular videos and the channel link
+│   ├── newsletter/page.tsx     # Archive of sent newsletters. No signup form.
+│   ├── vault/page.tsx          # Personal archive of check-ins
+│   ├── projects/page.tsx       # Projects
 │   ├── journaling/page.tsx     # Journaling (not linked in the nav)
 │   ├── api/subscribe/route.ts  # Kit signup. Keep KIT_API_KEY and KIT_FORM_ID.
 │   └── globals.css             # Theme tokens and typography utilities
 ├── components/
 │   ├── site-nav.tsx            # Renders src/data/navigation.ts
-│   ├── link-list.tsx           # Shared list used by content and check-ins
+│   ├── link-list.tsx           # Shared link list
 │   ├── page-section.tsx        # Shared page width and title
 │   ├── subscribe-form.tsx      # Client form for /api/subscribe
 │   ├── homepage-photo.tsx      # Client in-view animation
 │   └── ui/breadcrumb.tsx
 ├── data/
 │   ├── navigation.ts           # Nav labels and hrefs. Journaling stays commented out.
-│   ├── content-i-like.ts       # Published links, plus commented drafts
-│   ├── check-ins.ts
-│   └── links.ts                # SiteLink type
-├── assets/images/              # Imported images (photo, signature, Cloverbloom)
+│   ├── youtube.ts              # Regular videos only. Optional date. Channel URL lives here too.
+│   ├── check-ins.ts            # Check-in videos, rendered on /vault.
+│   ├── newsletter.ts           # Sent newsletters as links. Starts empty.
+│   └── projects.ts             # Projects. Optional one-line description.
+├── assets/images/              # Imported images (photo, signature)
 └── lib/utils.ts
 ```
 
-Commented-out entries in `src/data/content-i-like.ts` are drafts. Leave them in place unless asked to publish or delete them.
+To add a regular video, append `{ title, href, date? }` to `videos` in `src/data/youtube.ts`. Check-ins do not go there. To add a check-in, append `{ title, href, date? }` to `checkIns` in `src/data/check-ins.ts`. To add a sent newsletter, append `{ title, href, date? }` to `newsletters` in `src/data/newsletter.ts`. To add a project, append `{ name, href, description? }` to `projects` in `src/data/projects.ts`. Do not invent entries.
+
+Each page exports its own `title` and `description`. The root layout title template turns a page title of `youtube` into `youtube · garrett nelson`.
 
 Typography utilities in `globals.css`: `.heading-1`, `.heading-2`, `.heading-3`, `.text-body`, `.tab`, `.title`, `.paragraph`. Pages currently use `.title` and `.paragraph`.
 
 ### Signup
 
-`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names.
+`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names. The form is rendered on the home page. `/newsletter` is only the archive of sent emails.
 
 ### Deployment
 

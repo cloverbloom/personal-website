@@ -3,17 +3,13 @@ export type NavItem = {
   label: string;
   /** Home renders as an icon. The label is screen-reader text. */
   icon?: "home";
-  external?: boolean;
 };
 
 export const navItems: NavItem[] = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/content", label: "Content" },
-  // { href: "/journaling", label: "Journaling" },
-  { href: "/check-ins", label: "Check-Ins" },
-  {
-    href: "https://www.youtube.com/@garrettfnelson",
-    label: "Newsletters",
-    external: true,
-  },
+  { href: "/", label: "home", icon: "home" },
+  { href: "/youtube", label: "youtube" },
+  { href: "/newsletter", label: "newsletter" },
+  { href: "/projects", label: "projects" },
+  { href: "/vault", label: "vault" },
+  // { href: "/journaling", label: "journaling" },
 ];

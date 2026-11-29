@@ -18,10 +18,7 @@ export function SiteNav() {
           <Fragment key={item.href}>
             {index > 0 ? <BreadcrumbSeparator /> : null}
             <BreadcrumbItem>
-              <BreadcrumbLink
-                href={item.href}
-                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
+              <BreadcrumbLink href={item.href}>
                 {item.icon === "home" ? (
                   <>
                     <Home size={16} strokeWidth={2} aria-hidden="true" />

@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+
 import { PageSection } from "@/components/page-section";
+
+export const metadata: Metadata = {
+  title: "journaling",
+  description: "Garrett Nelson's journaling system.",
+};
 
 export default function JournalingPage() {
   return (
-    <PageSection title="MY JOURNALING SYSTEM">
+    <PageSection title="my journaling system">
       <p>
         Journaling is one of the most rewarding things anyone can do. I update this page with my
         current system only to help other people get started.
