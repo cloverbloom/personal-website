@@ -21,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. The form is on `/newsletter`. Copy `.env.example` to `.env.local`:
+The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. The form is on the home page. Copy `.env.example` to `.env.local`:
 
 ```bash
 KIT_API_KEY=

@@ -35,9 +35,9 @@ Do not bury new links in page markup. Add them to the data file, then let the pa
 src/
 ├── app/
 │   ├── layout.tsx              # Root layout: fonts, nav, Cloverbloom mark, title template
-│   ├── page.tsx                # Home copy
+│   ├── page.tsx                # Home copy and the Kit signup form
 │   ├── youtube/page.tsx        # Regular videos and the channel link
-│   ├── newsletter/page.tsx     # Newsletter and the Kit signup form
+│   ├── newsletter/page.tsx     # Archive of sent newsletters. No signup form.
 │   ├── vault/page.tsx          # Personal archive of check-ins
 │   ├── projects/page.tsx       # Projects
 │   ├── journaling/page.tsx     # Journaling (not linked in the nav)
@@ -68,7 +68,7 @@ Typography utilities in `globals.css`: `.heading-1`, `.heading-2`, `.heading-3`,
 
 ### Signup
 
-`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names. The form is rendered on `/newsletter`.
+`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names. The form is rendered on the home page. `/newsletter` is only the archive of sent emails.
 
 ### Deployment
 
