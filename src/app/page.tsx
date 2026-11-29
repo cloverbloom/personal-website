@@ -27,7 +27,7 @@ export default function HomePage() {
       <Image
         src={personalSignature}
         alt="Signature"
-        className="w-1/5 mx-auto rounded-lg object-cover"
+        className="w-1/5 rounded-lg object-cover"
         style={{ height: "auto" }}
       />
     </PageSection>

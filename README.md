@@ -52,7 +52,7 @@ Visible copy stays in the page files. Lists live in data files.
 | Sent newsletters | `src/data/newsletter.ts` |
 | Projects | `src/data/projects.ts` |
 | Page copy | `src/app/<route>/page.tsx` |
-| Shared layout (nav shell and Cloverbloom mark) | `src/app/layout.tsx` |
+| Shared layout (nav shell) | `src/app/layout.tsx` |
 | Signup handler | `src/app/api/subscribe/route.ts` |
 | Styles and type utilities | `src/app/globals.css` |
 

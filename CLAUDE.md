@@ -34,7 +34,7 @@ Do not bury new links in page markup. Add them to the data file, then let the pa
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout: fonts, nav, Cloverbloom mark, title template
+│   ├── layout.tsx              # Root layout: fonts, nav, title template
 │   ├── page.tsx                # Home copy and the Kit signup form
 │   ├── youtube/page.tsx        # Regular videos and the channel link
 │   ├── newsletter/page.tsx     # Archive of sent newsletters. No signup form.
@@ -56,7 +56,7 @@ src/
 │   ├── check-ins.ts            # Check-in videos, rendered on /vault.
 │   ├── newsletter.ts           # Sent newsletters as links. Starts empty.
 │   └── projects.ts             # Projects. Optional one-line description.
-├── assets/images/              # Imported images (photo, signature, Cloverbloom)
+├── assets/images/              # Imported images (photo, signature)
 └── lib/utils.ts
 ```
 
