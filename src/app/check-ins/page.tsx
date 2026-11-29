@@ -1,39 +1,13 @@
-import Link from "next/link";
+import { LinkList } from "@/components/link-list";
+import { PageSection } from "@/components/page-section";
+import { checkIns } from "@/data/check-ins";
 
-export default function ContentPage() {
+export default function CheckInsPage() {
+  return (
+    <PageSection title="CHECK-INS">
+      <p>Random video recordings from whenever I feel inspired.</p>
 
-   return (
-    <div className="pt-8 w-4/5 md:w-2/5">
-       <section className="paragraph space-y-8">
-
-        <p className="title">CHECK-INS</p>
-        
-        <p>Random video recordings from whenever I feel inspired.</p>
-
-        <ul className="list-disc pl-8">
-
-          {/* july 12th, 2025 */}
-          <li>
-            <Link href="https://garrettnelson.co/check-ins" rel="noopener noreferrer">July 12th, 2025 (10m)</Link>
-          </li>
-
-          {/* july 17th, 2025 */}
-          <li>
-            <Link href="https://youtu.be/FPJEPo5kgm0" target="_blank" rel="noopener noreferrer">July 17th, 2025 (14m)</Link>
-          </li>
-
-          {/* august 4th, 2025 */}
-          <li>
-            <Link href="https://youtu.be/p2ryzCTziZw" target="_blank" rel="noopener noreferrer">August 4th, 2025 (17m)</Link>
-          </li>
-
-          {/* october 7th, 2025 */}
-          <li>
-            <Link href="https://garrettnelson.co/check-ins" rel="noopener noreferrer">October 27th, 2025 (10m)</Link>
-          </li>
-
-        </ul>
-      </section>
-    </div>
+      <LinkList items={checkIns} />
+    </PageSection>
   );
 }

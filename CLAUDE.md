@@ -4,76 +4,68 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-### Core Development
-- `npm run dev` - Start development server at http://localhost:3000
-- `npm run build` - Build production site
+- `npm run dev` - Start the development server at http://localhost:3000
+- `npm run build` - Build the production site
 - `npm run lint` - Run ESLint
-- `npm run check` - Run build and TypeScript check
-- `npm run start` - Start production server
+- `npm run check` - Run the production build, then TypeScript
+- `npm run start` - Serve the production build
 
-### Cloudflare Deployment
-- `npm run preview` - Preview build locally before deploying
-- `npm run deploy` - Deploy to Cloudflare Workers (runs `opennextjs-cloudflare build && opennextjs-cloudflare deploy`)
-- `npm run cf-typegen` - Generate Cloudflare types for env.d.ts
-- `npm wrangler tail` - View real-time logs for all Workers
+Copy `.env.example` to `.env.local` before exercising `POST /api/subscribe`. The variables are `KIT_API_KEY` and `KIT_FORM_ID`.
 
 ## Architecture Overview
 
-This is a personal website built with **Next.js 15 + React 19** deployed to **Cloudflare Workers** via OpenNext.
+This is Garrett Nelson's personal website: **Next.js 16 + React 19 + TypeScript**, deployed to **Vercel** from `main`.
 
 ### Key Technologies
-- **Framework**: Next.js 15 with App Router
-- **Styling**: Tailwind CSS v4 with custom design system utilities
-- **UI Components**: shadcn/ui built on Radix UI primitives
-- **Typography**: Geist Sans & Geist Mono fonts
-- **Deployment**: Cloudflare Workers via OpenNext adapter
-- **TypeScript**: Fully typed codebase
 
-### Project Structure
+- **Framework**: Next.js 16 with the App Router. Server Components by default. Client components are limited to the signup form and the homepage photo animation.
+- **Styling**: Tailwind CSS v4. Theme tokens and typography utilities live in `src/app/globals.css`.
+- **UI**: One shadcn-style breadcrumb in `src/components/ui/breadcrumb.tsx`. `cn()` in `src/lib/utils.ts` merges class names.
+- **Typography**: Geist Sans and Geist Mono, loaded in the root layout.
+- **Motion**: `framer-motion`, used only for the homepage photo.
+- **Deployment**: Vercel. There is no Cloudflare or OpenNext adapter.
+
+### Where to edit content
+
+Do not bury new links in page markup. Add them to the data file, then let the page render the list.
+
 ```
 src/
-├── app/                    # Next.js App Router
-│   ├── layout.tsx         # Root layout with breadcrumb navigation
-│   ├── page.tsx           # Homepage with personal intro
-│   ├── content/page.tsx   # Content page
-│   ├── journaling/page.tsx # Journaling page
-│   └── globals.css        # Global styles and design system
-├── components/ui/         # shadcn/ui components
-│   └── breadcrumb.tsx     # Custom breadcrumb navigation
-└── lib/
-    └── utils.ts           # Utility functions (cn helper, etc.)
+├── app/
+│   ├── layout.tsx              # Root layout: fonts, nav, Cloverbloom mark
+│   ├── page.tsx                # Home copy
+│   ├── content/page.tsx        # Content I Like
+│   ├── check-ins/page.tsx      # Check-ins
+│   ├── journaling/page.tsx     # Journaling (not linked in the nav)
+│   ├── api/subscribe/route.ts  # Kit signup. Keep KIT_API_KEY and KIT_FORM_ID.
+│   └── globals.css             # Theme tokens and typography utilities
+├── components/
+│   ├── site-nav.tsx            # Renders src/data/navigation.ts
+│   ├── link-list.tsx           # Shared list used by content and check-ins
+│   ├── page-section.tsx        # Shared page width and title
+│   ├── subscribe-form.tsx      # Client form for /api/subscribe
+│   ├── homepage-photo.tsx      # Client in-view animation
+│   └── ui/breadcrumb.tsx
+├── data/
+│   ├── navigation.ts           # Nav labels and hrefs. Journaling stays commented out.
+│   ├── content-i-like.ts       # Published links, plus commented drafts
+│   ├── check-ins.ts
+│   └── links.ts                # SiteLink type
+├── assets/images/              # Imported images (photo, signature, Cloverbloom)
+└── lib/utils.ts
 ```
 
-### Styling System
-- **Tailwind CSS v4** with inline theme configuration in globals.css
-- **Custom typography utilities**: `.heading-1`, `.heading-2`, `.heading-3`, `.text-body`, `.tab`, `.title`, `.paragraph`
-- **Dark mode support** via CSS custom properties and `.dark` class
-- **Design tokens** defined as CSS variables using oklch color space
-- **Responsive design** with container-based layout
+Commented-out entries in `src/data/content-i-like.ts` are drafts. Leave them in place unless asked to publish or delete them.
 
-### Component Architecture
-- **shadcn/ui pattern**: Reusable components with `cn()` utility for conditional styling
-- **Radix UI primitives**: Accessible base components (Slot, Icons)
-- **Forward refs**: All components properly forward refs for composition
-- **TypeScript interfaces**: Strict typing with proper prop inheritance
+Typography utilities in `globals.css`: `.heading-1`, `.heading-2`, `.heading-3`, `.text-body`, `.tab`, `.title`, `.paragraph`. Pages currently use `.title` and `.paragraph`.
 
-### Navigation & Layout
-- **Global breadcrumb navigation** in root layout
-- **Container-based layout** with consistent padding and max-width
-- **Accessibility features**: ARIA labels, screen reader support
+### Signup
 
-### Deployment Architecture
-- **OpenNext Cloudflare adapter** transforms Next.js build for Workers
-- **Static generation** where possible for optimal performance
-- **Edge runtime** deployment on Cloudflare's global network
-- **Potential R2 caching** available but not currently enabled
+`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names.
 
-### Development Notes
-- Uses **App Router** (not Pages Router)
-- **Server Components** by default
-- **Custom font loading** with variable fonts
-- **Modern CSS** with custom properties and oklch colors
-- **ESLint** configuration with Next.js rules
+### Deployment
+
+Vercel builds `next build` and deploys from `main`. Do not add Workers, Wrangler, or OpenNext config.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
