@@ -6,7 +6,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/check-ins",
-        destination: "/youtube",
+        destination: "/vault",
+        permanent: true,
+      },
+      {
+        source: "/emails",
+        destination: "/newsletter",
         permanent: true,
       },
     ];

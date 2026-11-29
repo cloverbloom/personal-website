@@ -1,6 +1,6 @@
 # Garrett Nelson
 
-Personal site for Garrett Nelson, live at [garrettnelson.co](https://garrettnelson.co). It hosts work he makes: videos, emails, and projects.
+Personal site for Garrett Nelson, live at [garrettnelson.co](https://garrettnelson.co). The nav is Home, YouTube, Newsletter, and Vault.
 
 ## Stack
 
@@ -21,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. The form is on `/emails`. Copy `.env.example` to `.env.local`:
+The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. The form is on `/newsletter`. Copy `.env.example` to `.env.local`:
 
 ```bash
 KIT_API_KEY=
@@ -48,16 +48,17 @@ Visible copy stays in the page files. Lists live in data files.
 | --- | --- |
 | Nav links | `src/data/navigation.ts` |
 | YouTube videos | `src/data/youtube.ts` |
-| Sent emails | `src/data/emails.ts` |
-| Projects | `src/data/projects.ts` |
+| Check-ins (shown on Vault) | `src/data/check-ins.ts` |
+| Sent newsletters | `src/data/newsletter.ts` |
+| Projects (page exists, not in the nav) | `src/data/projects.ts` |
 | Page copy | `src/app/<route>/page.tsx` |
 | Shared layout (nav shell and Cloverbloom mark) | `src/app/layout.tsx` |
 | Signup handler | `src/app/api/subscribe/route.ts` |
 | Styles and type utilities | `src/app/globals.css` |
 
-Add a video, email, or project by appending an object in the matching data file. Each entry needs a title (or name) and a link. `date` on a video or email, and `description` on a project, are optional. Leave `emails` empty until there is a real link to a sent email.
+Add a regular video, check-in, newsletter, or project by appending an object in the matching data file. Each entry needs a title (or name) and a link. `date` on a video, check-in, or newsletter, and `description` on a project, are optional. Leave `newsletters` empty until there is a real link. Leave `videos` for regular YouTube uploads only. Check-ins belong in `check-ins.ts`.
 
-`/journaling` is still a page and stays out of the nav. `/check-ins` redirects to `/youtube`.
+`/projects` and `/journaling` are real pages and stay out of the nav. `/check-ins` redirects to `/vault`. `/emails` redirects to `/newsletter`.
 
 ## Deploying
 

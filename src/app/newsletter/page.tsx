@@ -3,23 +3,23 @@ import type { Metadata } from "next";
 import { LinkList } from "@/components/link-list";
 import { PageSection } from "@/components/page-section";
 import { SubscribeForm } from "@/components/subscribe-form";
-import { emails } from "@/data/emails";
+import { newsletters } from "@/data/newsletter";
 
 export const metadata: Metadata = {
-  title: "Emails",
-  description: "Emails Garrett Nelson sends.",
+  title: "Newsletter",
+  description: "Garrett Nelson's newsletter.",
 };
 
-export default function EmailsPage() {
+export default function NewsletterPage() {
   return (
-    <PageSection title="EMAILS">
-      <p>This is where my emails live.</p>
+    <PageSection title="NEWSLETTER">
+      <p>This is where my newsletter lives.</p>
 
       <p>I send emails when I have big updates. You can sign up here.</p>
 
       <SubscribeForm />
 
-      <LinkList items={emails} />
+      <LinkList items={newsletters} />
     </PageSection>
   );
 }
