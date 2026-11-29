@@ -1,17 +1,19 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+
 import personalSignature from "@/assets/images/signature.webp";
 import { HomepagePhoto } from "@/components/homepage-photo";
 import { PageSection } from "@/components/page-section";
-import { SubscribeForm } from "@/components/subscribe-form";
-import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: { absolute: "Garrett Nelson" },
+  description: "Welcome!",
+};
 
 export default function HomePage() {
   return (
     <PageSection title="GARRETT NELSON">
       <p>Still loading the life story...</p>
-
-      <p>I send emails when I have big updates. You can sign up here.</p>
-
-      <SubscribeForm />
 
       <HomepagePhoto />
 

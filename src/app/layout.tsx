@@ -17,7 +17,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Garrett Nelson",
+  title: {
+    default: "Garrett Nelson",
+    template: "%s · Garrett Nelson",
+  },
   description: "Welcome!",
 };
 

@@ -1,6 +1,6 @@
 # Garrett Nelson
 
-Personal site for Garrett Nelson, live at [garrettnelson.co](https://garrettnelson.co).
+Personal site for Garrett Nelson, live at [garrettnelson.co](https://garrettnelson.co). It hosts work he makes: videos, emails, and projects.
 
 ## Stack
 
@@ -21,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. Copy `.env.example` to `.env.local`:
+The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. The form is on `/emails`. Copy `.env.example` to `.env.local`:
 
 ```bash
 KIT_API_KEY=
@@ -42,19 +42,22 @@ Set the same variables on the Vercel project. Without them the rest of the site 
 
 ## Editing the site
 
-Visible copy stays in the page files. Lists and nav links live in data files so the pages stay short.
+Visible copy stays in the page files. Lists live in data files.
 
 | What | Where |
 | --- | --- |
 | Nav links | `src/data/navigation.ts` |
-| Content I Like | `src/data/content-i-like.ts` |
-| Check-ins | `src/data/check-ins.ts` |
-| Home, content, check-ins, and journaling copy | `src/app/<route>/page.tsx` |
+| YouTube videos | `src/data/youtube.ts` |
+| Sent emails | `src/data/emails.ts` |
+| Projects | `src/data/projects.ts` |
+| Page copy | `src/app/<route>/page.tsx` |
 | Shared layout (nav shell and Cloverbloom mark) | `src/app/layout.tsx` |
 | Signup handler | `src/app/api/subscribe/route.ts` |
 | Styles and type utilities | `src/app/globals.css` |
 
-Draft content entries are left commented out in `src/data/content-i-like.ts`. Uncomment an entry to publish it. `/journaling` is a real page and is commented out of the nav on purpose.
+Add a video, email, or project by appending an object in the matching data file. Each entry needs a title (or name) and a link. `date` on a video or email, and `description` on a project, are optional. Leave `emails` empty until there is a real link to a sent email.
+
+`/journaling` is still a page and stays out of the nav. `/check-ins` redirects to `/youtube`.
 
 ## Deploying
 

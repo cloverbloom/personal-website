@@ -25,6 +25,8 @@ This is Garrett Nelson's personal website: **Next.js 16 + React 19 + TypeScript*
 - **Motion**: `framer-motion`, used only for the homepage photo.
 - **Deployment**: Vercel. There is no Cloudflare or OpenNext adapter.
 
+The site hosts work Garrett makes. The nav is Home, YouTube, Emails, and Projects. `/journaling` stays on disk and out of the nav. `/check-ins` permanently redirects to `/youtube`.
+
 ### Where to edit content
 
 Do not bury new links in page markup. Add them to the data file, then let the page render the list.
@@ -32,36 +34,39 @@ Do not bury new links in page markup. Add them to the data file, then let the pa
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout: fonts, nav, Cloverbloom mark
+│   ├── layout.tsx              # Root layout: fonts, nav, Cloverbloom mark, title template
 │   ├── page.tsx                # Home copy
-│   ├── content/page.tsx        # Content I Like
-│   ├── check-ins/page.tsx      # Check-ins
+│   ├── youtube/page.tsx        # Videos
+│   ├── emails/page.tsx         # Emails and the Kit signup form
+│   ├── projects/page.tsx       # Projects
 │   ├── journaling/page.tsx     # Journaling (not linked in the nav)
 │   ├── api/subscribe/route.ts  # Kit signup. Keep KIT_API_KEY and KIT_FORM_ID.
 │   └── globals.css             # Theme tokens and typography utilities
 ├── components/
 │   ├── site-nav.tsx            # Renders src/data/navigation.ts
-│   ├── link-list.tsx           # Shared list used by content and check-ins
+│   ├── link-list.tsx           # Shared link list
 │   ├── page-section.tsx        # Shared page width and title
 │   ├── subscribe-form.tsx      # Client form for /api/subscribe
 │   ├── homepage-photo.tsx      # Client in-view animation
 │   └── ui/breadcrumb.tsx
 ├── data/
 │   ├── navigation.ts           # Nav labels and hrefs. Journaling stays commented out.
-│   ├── content-i-like.ts       # Published links, plus commented drafts
-│   ├── check-ins.ts
-│   └── links.ts                # SiteLink type
+│   ├── youtube.ts              # Videos. Optional date. Channel URL lives here too.
+│   ├── emails.ts               # Sent emails as links. Starts empty.
+│   └── projects.ts             # Projects. Optional one-line description.
 ├── assets/images/              # Imported images (photo, signature, Cloverbloom)
 └── lib/utils.ts
 ```
 
-Commented-out entries in `src/data/content-i-like.ts` are drafts. Leave them in place unless asked to publish or delete them.
+To add a video, append `{ title, href, date? }` to `videos` in `src/data/youtube.ts`. To add a sent email, append `{ title, href, date? }` to `emails` in `src/data/emails.ts`. To add a project, append `{ name, href, description? }` to `projects` in `src/data/projects.ts`. Do not invent entries.
+
+Each page exports its own `title` and `description`. The root layout title template turns a page title of `YouTube` into `YouTube · Garrett Nelson`.
 
 Typography utilities in `globals.css`: `.heading-1`, `.heading-2`, `.heading-3`, `.text-body`, `.tab`, `.title`, `.paragraph`. Pages currently use `.title` and `.paragraph`.
 
 ### Signup
 
-`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names.
+`POST /api/subscribe` creates a Kit subscriber, then adds that subscriber to the form in `KIT_FORM_ID`. Both calls use `X-Kit-Api-Key`. Keep that sequence and those environment variable names. The form is rendered on `/emails`.
 
 ### Deployment
 

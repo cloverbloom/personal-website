@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
+
 import { PageSection } from "@/components/page-section";
+
+export const metadata: Metadata = {
+  title: "Journaling",
+  description: "Garrett Nelson's journaling system.",
+};
 
 export default function JournalingPage() {
   return (
