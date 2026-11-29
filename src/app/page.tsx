@@ -6,13 +6,13 @@ import { HomepagePhoto } from "@/components/homepage-photo";
 import { PageSection } from "@/components/page-section";
 
 export const metadata: Metadata = {
-  title: { absolute: "Garrett Nelson" },
+  title: { absolute: "garrett nelson" },
   description: "Welcome!",
 };
 
 export default function HomePage() {
   return (
-    <PageSection title="GARRETT NELSON">
+    <PageSection title="garrett nelson">
       <p>Still loading the life story...</p>
 
       <HomepagePhoto />

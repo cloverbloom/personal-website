@@ -6,13 +6,13 @@ import { PageSection } from "@/components/page-section";
 import { videos, youtubeChannel } from "@/data/youtube";
 
 export const metadata: Metadata = {
-  title: "YouTube",
+  title: "youtube",
   description: "Videos Garrett Nelson makes.",
 };
 
 export default function YouTubePage() {
   return (
-    <PageSection title="YOUTUBE">
+    <PageSection title="youtube">
       <p>Videos I make.</p>
 
       <p>

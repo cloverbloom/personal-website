@@ -5,13 +5,13 @@ import { PageSection } from "@/components/page-section";
 import { checkIns } from "@/data/check-ins";
 
 export const metadata: Metadata = {
-  title: "Vault",
+  title: "vault",
   description: "A personal archive of Garrett Nelson's check-ins.",
 };
 
 export default function VaultPage() {
   return (
-    <PageSection title="VAULT">
+    <PageSection title="vault">
       <p>A personal archive.</p>
 
       <p>Random video recordings from whenever I feel inspired.</p>

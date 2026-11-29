@@ -6,10 +6,10 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/youtube", label: "YouTube" },
-  { href: "/newsletter", label: "Newsletter" },
-  { href: "/vault", label: "Vault" },
-  // { href: "/projects", label: "Projects" },
-  // { href: "/journaling", label: "Journaling" },
+  { href: "/", label: "home", icon: "home" },
+  { href: "/youtube", label: "youtube" },
+  { href: "/newsletter", label: "newsletter" },
+  { href: "/projects", label: "projects" },
+  { href: "/vault", label: "vault" },
+  // { href: "/journaling", label: "journaling" },
 ];

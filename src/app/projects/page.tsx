@@ -5,13 +5,13 @@ import { PageSection } from "@/components/page-section";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "projects",
   description: "Projects Garrett Nelson is building.",
 };
 
 export default function ProjectsPage() {
   return (
-    <PageSection title="PROJECTS">
+    <PageSection title="projects">
       <p>Things I&apos;m building.</p>
 
       <LinkList

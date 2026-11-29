@@ -6,13 +6,13 @@ import { SubscribeForm } from "@/components/subscribe-form";
 import { newsletters } from "@/data/newsletter";
 
 export const metadata: Metadata = {
-  title: "Newsletter",
+  title: "newsletter",
   description: "Garrett Nelson's newsletter.",
 };
 
 export default function NewsletterPage() {
   return (
-    <PageSection title="NEWSLETTER">
+    <PageSection title="newsletter">
       <p>This is where my newsletter lives.</p>
 
       <p>I send emails when I have big updates. You can sign up here.</p>
