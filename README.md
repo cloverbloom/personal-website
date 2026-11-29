@@ -1,63 +1,61 @@
-# Next.js Framework Starter
+# Garrett Nelson
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/next-starter-template)
+Personal site for Garrett Nelson, live at [garrettnelson.co](https://garrettnelson.co).
 
-<!-- dash-content-start -->
+## Stack
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). It's deployed on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
+- [Next.js 16](https://nextjs.org/) (App Router) and React 19
+- TypeScript
+- Tailwind CSS v4
+- A small shadcn-style breadcrumb, `lucide-react` for the home icon, and `framer-motion` for the homepage photo
+- Deployed on [Vercel](https://vercel.com/). Production deploys from `main`.
 
-This template uses [OpenNext](https://opennext.js.org/) via the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare), which works by taking the Next.js build output and transforming it, so that it can run in Cloudflare Workers.
-
-<!-- dash-content-end -->
-
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/next-starter-template
-```
-
-A live public deployment of this template is available at [https://next-starter-template.templates.workers.dev](https://next-starter-template.templates.workers.dev)
-
-## Getting Started
-
-First, run:
+## Local development
 
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
-```
-
-Then run the development server (using the package manager of your choice):
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+The only server feature is `POST /api/subscribe`, which adds an address to a [Kit](https://kit.com/) form. Copy `.env.example` to `.env.local`:
 
-## Deploying To Production
+```bash
+KIT_API_KEY=
+KIT_FORM_ID=
+```
 
-| Command                           | Action                                       |
-| :-------------------------------- | :------------------------------------------- |
-| `npm run build`                   | Build your production site                   |
-| `npm run preview`                 | Preview your build locally, before deploying |
-| `npm run build && npm run deploy` | Deploy your production site to Cloudflare    |
-| `npm wrangler tail`               | View real-time logs for all Workers          |
+Set the same variables on the Vercel project. Without them the rest of the site still renders, and the signup form returns an error.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run check` | Production build, then TypeScript |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing the site
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Visible copy stays in the page files. Lists and nav links live in data files so the pages stay short.
+
+| What | Where |
+| --- | --- |
+| Nav links | `src/data/navigation.ts` |
+| Content I Like | `src/data/content-i-like.ts` |
+| Check-ins | `src/data/check-ins.ts` |
+| Home, content, check-ins, and journaling copy | `src/app/<route>/page.tsx` |
+| Shared layout (nav shell and Cloverbloom mark) | `src/app/layout.tsx` |
+| Signup handler | `src/app/api/subscribe/route.ts` |
+| Styles and type utilities | `src/app/globals.css` |
+
+Draft content entries are left commented out in `src/data/content-i-like.ts`. Uncomment an entry to publish it. `/journaling` is a real page and is commented out of the nav on purpose.
+
+## Deploying
+
+Push to `main`. Vercel builds and deploys the Next.js app. No extra adapter is required.

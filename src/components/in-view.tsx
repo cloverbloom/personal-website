@@ -1,12 +1,7 @@
-'use client';
-import { ReactNode, useRef } from 'react';
-import {
-  motion,
-  useInView,
-  Variant,
-  Transition,
-  UseInViewOptions,
-} from 'framer-motion';
+"use client";
+
+import { type ReactNode, useRef } from "react";
+import { motion, useInView, type Transition, type UseInViewOptions, type Variant } from "framer-motion";
 
 interface InViewProps {
   children: ReactNode;
@@ -35,8 +30,8 @@ export function InView({
   return (
     <motion.div
       ref={ref}
-      initial='hidden'
-      animate={isInView ? 'visible' : 'hidden'}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
       variants={variants}
       transition={transition}
     >
