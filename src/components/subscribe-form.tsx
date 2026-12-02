@@ -6,11 +6,13 @@ export function SubscribeForm() {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
+  const [tone, setTone] = useState<"success" | "error" | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
     setMessage("");
+    setTone(null);
 
     try {
       const response = await fetch("/api/subscribe", {
@@ -21,16 +23,19 @@ export function SubscribeForm() {
         body: JSON.stringify({ email }),
       });
 
-      const data = (await response.json()) as { error?: string };
+      const data = (await response.json()) as { error?: string; message?: string };
 
       if (response.ok) {
-        setMessage("Thanks. Got some quality content coming your way.");
+        setTone("success");
+        setMessage(data.message ?? "Success. Can't wait to share what I've been working on.");
         setEmail("");
       } else {
+        setTone("error");
         setMessage(data.error || "Something went wrong. Please try again.");
       }
     } catch (error) {
       console.error("Subscription error:", error);
+      setTone("error");
       setMessage("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -57,7 +62,15 @@ export function SubscribeForm() {
         </button>
       </form>
 
-      {message ? <p className="paragraph text-center">{message}</p> : null}
+      {message && tone === "success" ? (
+        <p
+          role="status"
+          className="paragraph rounded-lg border border-[#2154D6]/20 bg-[#2154D6]/10 px-4 py-3 text-[#2154D6]"
+        >
+          {message}
+        </p>
+      ) : null}
+      {message && tone === "error" ? <p className="paragraph text-center">{message}</p> : null}
     </>
   );
 }
