@@ -15,16 +15,33 @@ function tileSizes(
   }
   if (tile.width > 0.22) {
     return layout.columns === 6
-      ? "(min-width: 1280px) 30vw, 1px"
-      : "(min-width: 1280px) 1px, (min-width: 1024px) 36vw, 1px";
+      ? "(min-width: 1280px) 22vw, 1px"
+      : "(min-width: 1280px) 1px, (min-width: 1024px) 28vw, 1px";
   }
   return layout.sizes;
 }
 
+/**
+ * Desktop wall matches the vault memory listing, not the outer site container.
+ * That panel is the content box minus the 300px inspector and the 24px gap.
+ * Gap fractions keep the original ~0.018 gutter in pixels on that narrower wall.
+ */
 const layouts = [
-  { columns: 2, className: "lg:hidden", sizes: "(min-width: 1024px) 1px, 50vw" },
-  { columns: 5, className: "hidden lg:block xl:hidden", sizes: "(min-width: 1280px) 1px, (min-width: 1024px) 18vw, 1px" },
-  { columns: 6, className: "hidden xl:block", sizes: "(min-width: 1280px) 14vw, 1px" },
+  { columns: 2, className: "lg:hidden", sizes: "(min-width: 1024px) 1px, 50vw", gap: 0.018, caption: 0.05 },
+  {
+    columns: 5,
+    className: "hidden lg:block xl:hidden w-[calc(100%-324px)]",
+    sizes: "(min-width: 1280px) 1px, (min-width: 1024px) 16vw, 1px",
+    gap: 0.0272,
+    caption: 0.028,
+  },
+  {
+    columns: 6,
+    className: "hidden xl:block w-[calc(100%-324px)]",
+    sizes: "(min-width: 1280px) 11vw, 1px",
+    gap: 0.0245,
+    caption: 0.022,
+  },
 ] as const;
 
 export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
@@ -46,7 +63,7 @@ export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
     () =>
       layouts.map((layout) => ({
         ...layout,
-        placed: layoutPhotos(photos, layout.columns),
+        placed: layoutPhotos(photos, layout.columns, { gap: layout.gap, caption: layout.caption }),
       })),
     [photos],
   );
@@ -120,8 +137,8 @@ function PhotoTile({
   onOpen: (photo: Photo) => void;
 }) {
   const { photo } = tile;
-  const caption = [photo.caption, photo.date ? `(${photo.date})` : null].filter(Boolean).join(" ");
   const imageShare = tile.height === 0 ? 1 : tile.imageHeight / tile.height;
+  const captionShare = 1 - imageShare;
 
   return (
     <figure
@@ -148,7 +165,30 @@ function PhotoTile({
           className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
         />
       </button>
-      {caption ? <figcaption className="truncate pt-1 text-muted-foreground">{caption}</figcaption> : null}
+      <Caption photo={photo} share={captionShare} />
     </figure>
+  );
+}
+
+const captionFont = {
+  fontFamily: "var(--font-ibm-plex-mono), ui-monospace, monospace",
+} as const;
+
+function Caption({ photo, share }: { photo: Photo; share: number }) {
+  const className = "flex items-end gap-3 overflow-hidden text-[11px] lowercase leading-4 text-neutral-800";
+
+  if (photo.description) {
+    return (
+      <figcaption className={className} style={{ ...captionFont, height: `${share * 100}%` }}>
+        <span className="truncate">{photo.description}</span>
+      </figcaption>
+    );
+  }
+
+  return (
+    <figcaption className={`${className} justify-between`} style={{ ...captionFont, height: `${share * 100}%` }}>
+      <span className="truncate">{photo.location}</span>
+      <span className="shrink-0">{photo.date}</span>
+    </figcaption>
   );
 }

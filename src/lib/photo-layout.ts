@@ -17,7 +17,15 @@ export type PhotoLayout = {
   height: number;
 };
 
+/** Original gutter, as a fraction of the wall width. */
 const GAP = 0.018;
+
+export type LayoutOptions = {
+  /** Horizontal and base vertical gutter, as a fraction of the wall width. */
+  gap?: number;
+  /** Caption row reserved under every photo, as a fraction of the wall width. */
+  caption?: number;
+};
 
 function hash(src: string, index: number): number {
   let h = 2166136261 ^ (index + 1);
@@ -60,44 +68,45 @@ function spanTop(heights: number[], col: number, span: number): { top: number; u
   return { top, uneven: top - low };
 }
 
+function bestSpan(heights: number[], span: number): { col: number; uneven: number } {
+  let col = 0;
+  let bestScore = Number.POSITIVE_INFINITY;
+  let uneven = 0;
+  for (let c = 0; c <= heights.length - span; c++) {
+    const slot = spanTop(heights, c, span);
+    const score = slot.top + slot.uneven * 3;
+    if (score < bestScore) {
+      bestScore = score;
+      col = c;
+      uneven = slot.uneven;
+    }
+  }
+  return { col, uneven };
+}
+
+type Item = { photo: Photo; index: number };
+
 /**
  * Packs photos into a masonry collage. Placement is a pure function of the
  * photo list and column count, so the server and client render the same wall.
  */
-export function layoutPhotos(photos: readonly Photo[], columns: number): PhotoLayout {
-  const colWidth = (1 - GAP * (columns - 1)) / columns;
+export function layoutPhotos(
+  photos: readonly Photo[],
+  columns: number,
+  options: LayoutOptions = {},
+): PhotoLayout {
+  const gap = options.gap ?? GAP;
+  const caption = options.caption ?? 0;
+  const colWidth = (1 - gap * (columns - 1)) / columns;
   const heights = Array.from({ length: columns }, () => 0);
   const tiles: PlacedPhoto[] = [];
 
-  photos.forEach((photo, index) => {
+  function place(item: Item, span: number, col: number) {
+    const { photo, index } = item;
     const seed = hash(photo.src, index);
-    let span = desiredSpan(photo, columns, seed);
-    let col = span === 1 ? shortestColumn(heights) : 0;
-
-    if (span > 1) {
-      let bestCol = 0;
-      let bestScore = Number.POSITIVE_INFINITY;
-      let bestUneven = 0;
-      for (let c = 0; c <= columns - span; c++) {
-        const slot = spanTop(heights, c, span);
-        const score = slot.top + slot.uneven * 3;
-        if (score < bestScore) {
-          bestScore = score;
-          bestCol = c;
-          bestUneven = slot.uneven;
-        }
-      }
-      if (photo.size !== "lg" && bestUneven > colWidth * 0.5) {
-        span = 1;
-        col = shortestColumn(heights);
-      } else {
-        col = bestCol;
-      }
-    }
-
     const top = spanTop(heights, col, span).top;
-    const boundLeft = col * (colWidth + GAP);
-    const boundWidth = span * colWidth + (span - 1) * GAP;
+    const boundLeft = col * (colWidth + gap);
+    const boundWidth = span * colWidth + (span - 1) * gap;
     let left = boundLeft;
     let width = boundWidth;
 
@@ -119,9 +128,8 @@ export function layoutPhotos(photos: readonly Photo[], columns: number): PhotoLa
     }
 
     const imageHeight = width * (photo.height / photo.width);
-    const captionHeight = photo.caption || photo.date ? 0.07 : 0;
-    const tileHeight = imageHeight + captionHeight;
-    const bottomGap = GAP * (0.62 + (seed % 4) * 0.16);
+    const tileHeight = imageHeight + caption;
+    const bottomGap = gap * (0.62 + (seed % 4) * 0.16);
 
     for (let i = 0; i < span; i++) {
       heights[col + i] = top + tileHeight + bottomGap;
@@ -136,7 +144,57 @@ export function layoutPhotos(photos: readonly Photo[], columns: number): PhotoLa
       height: round(tileHeight),
       imageHeight: round(imageHeight),
     });
-  });
+  }
+
+  if (columns < 3) {
+    photos.forEach((photo, index) => {
+      const seed = hash(photo.src, index);
+      let span = desiredSpan(photo, columns, seed);
+      let col = span === 1 ? shortestColumn(heights) : 0;
+
+      if (span > 1) {
+        const slot = bestSpan(heights, span);
+        if (photo.size !== "lg" && slot.uneven > colWidth * 0.5) {
+          span = 1;
+          col = shortestColumn(heights);
+        } else {
+          col = slot.col;
+        }
+      }
+
+      place({ photo, index }, span, col);
+    });
+  } else {
+    const queue: Item[] = photos.map((photo, index) => ({ photo, index }));
+    let guard = 0;
+    while (queue.length > 0 && guard < photos.length * 4) {
+      guard += 1;
+      const item = queue[0];
+      const seed = hash(item.photo.src, item.index);
+      let span = desiredSpan(item.photo, columns, seed);
+
+      if (span > 1) {
+        const slot = bestSpan(heights, span);
+        if (slot.uneven > gap * 1.25) {
+          const filler = queue.findIndex((candidate, index) => {
+            if (index === 0) return false;
+            const fillerSeed = hash(candidate.photo.src, candidate.index);
+            return desiredSpan(candidate.photo, columns, fillerSeed) === 1;
+          });
+          if (filler > 0) {
+            const [next] = queue.splice(filler, 1);
+            place(next, 1, shortestColumn(heights));
+            continue;
+          }
+          span = 1;
+        }
+      }
+
+      queue.shift();
+      const col = span === 1 ? shortestColumn(heights) : bestSpan(heights, span).col;
+      place(item, span, col);
+    }
+  }
 
   return {
     tiles,
