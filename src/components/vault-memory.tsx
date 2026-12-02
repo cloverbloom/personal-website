@@ -79,15 +79,17 @@ export function VaultMemory({ memory, fontVariable }: { memory: VaultMemoryModel
                     aria-pressed={isSelected}
                     aria-label={`${block.register} ${block.ascii}`}
                     onClick={() => setSelectedId(block.id)}
-                  >
-                    <span className={styles.reg}>{block.register}</span>
-                    <span>{block.ascii}</span>
-                  </button>
+                  />
+                  <span className={styles.reg}>{block.register}</span>
+                  <span className={styles.title}>{block.ascii}</span>
                   <a
                     href={block.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => setSelectedId(block.id)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setSelectedId(block.id);
+                    }}
                   >
                     {block.linkLabel}
                   </a>
