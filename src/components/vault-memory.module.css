@@ -173,6 +173,12 @@
   padding-left: 2ch;
 }
 
+.inspTitle {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
 @media (max-width: 767px) {
   .workspace {
     flex-direction: column;

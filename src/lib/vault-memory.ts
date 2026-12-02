@@ -2,6 +2,8 @@ import type { CheckIn } from "@/data/check-ins";
 
 const BLOCK_BYTES = 32;
 const ID_OFFSET = 0x14;
+const DURATION_OFFSET = 0x10;
+const DURATION_BYTES = 2;
 
 const MONTHS: Record<string, number> = {
   january: 1,
@@ -88,7 +90,7 @@ function minutesOf(checkIn: CheckIn): number {
   if (!match) return 0;
   const minutes = Number(match[1]);
   if (!Number.isFinite(minutes) || minutes < 0) return 0;
-  return Math.min(255, minutes);
+  return Math.min(0xffff, minutes);
 }
 
 function packAddress(month: number, day: number): number {
@@ -137,17 +139,35 @@ function videoIdOf(href: string): string {
 function encodeBlock(title: string, minutes: number, videoId: string): Uint8Array {
   const bytes = new Uint8Array(BLOCK_BYTES);
   const titleBytes = asciiBytes(title);
-  // Leave the NUL and the duration byte in front of the video id at 0x14.
-  const titleLength = Math.min(titleBytes.length, ID_OFFSET - 2);
+  // Title stays in 00..0f, including its NUL. The duration slot starts at 0x10.
+  const titleLength = Math.min(titleBytes.length, DURATION_OFFSET - 1);
   bytes.set(titleBytes.subarray(0, titleLength), 0);
   bytes[titleLength] = 0;
-  bytes[titleLength + 1] = minutes & 0xff;
+
+  // Big-endian minutes, zero-padded to the field width. Bytes after that stay 00.
+  let remaining = minutes & 0xffff;
+  for (let index = DURATION_BYTES - 1; index >= 0; index -= 1) {
+    bytes[DURATION_OFFSET + index] = remaining & 0xff;
+    remaining >>= 8;
+  }
 
   const idBytes = asciiBytes(videoId).subarray(0, BLOCK_BYTES - ID_OFFSET - 1);
   bytes.set(idBytes, ID_OFFSET);
   const nullAt = ID_OFFSET + idBytes.length;
   if (nullAt < BLOCK_BYTES) bytes[nullAt] = 0;
   return bytes;
+}
+
+function durationHex(bytes: Uint8Array): string {
+  return Array.from({ length: DURATION_BYTES }, (_, index) => hexByte(bytes[DURATION_OFFSET + index] ?? 0)).join(" ");
+}
+
+function durationMinutes(bytes: Uint8Array): number {
+  let minutes = 0;
+  for (let index = 0; index < DURATION_BYTES; index += 1) {
+    minutes = (minutes << 8) | (bytes[DURATION_OFFSET + index] ?? 0);
+  }
+  return minutes;
 }
 
 export function buildVaultMemory(checkIns: readonly CheckIn[]): VaultMemoryModel {
@@ -162,8 +182,6 @@ export function buildVaultMemory(checkIns: readonly CheckIn[]): VaultMemoryModel
       const register = `r${String(index).padStart(2, "0")}`;
       const href = videoId ? `https://youtu.be/${videoId}` : checkIn.href;
       const linkLabel = videoId ? `youtu.be/${videoId}` : checkIn.href.replace(/^https?:\/\//, "");
-      const storedMinutes = bytes[bytes.indexOf(0) + 1] ?? minutes;
-
       return {
         id: `check-in-${index}`,
         register,
@@ -178,7 +196,7 @@ export function buildVaultMemory(checkIns: readonly CheckIn[]): VaultMemoryModel
           { key: "symbol", value: symbolOf(ascii) },
           { key: "addr", value: `0x${hex8(address)}` },
           { key: "size", value: "20h  (32 bytes)" },
-          { key: "duration", value: `${hexByte(storedMinutes)}  \u00b7  ${storedMinutes}m` },
+          { key: "duration", value: `${durationHex(bytes)}  \u00b7  ${durationMinutes(bytes)}m` },
           { key: "type", value: "check-in" },
         ],
       };
