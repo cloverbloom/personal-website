@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono } from "next/font/google";
 
-import { LinkList } from "@/components/link-list";
 import { PageSection } from "@/components/page-section";
+import { VaultMemory } from "@/components/vault-memory";
 import { checkIns } from "@/data/check-ins";
+import { buildVaultMemory } from "@/lib/vault-memory";
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "vault",
@@ -11,12 +20,8 @@ export const metadata: Metadata = {
 
 export default function VaultPage() {
   return (
-    <PageSection title="vault">
-      <p>A personal archive.</p>
-
-      <p>Random video recordings from whenever I feel inspired.</p>
-
-      <LinkList items={checkIns} />
+    <PageSection title="vault" fullWidth>
+      <VaultMemory memory={buildVaultMemory(checkIns)} fontVariable={ibmPlexMono.variable} />
     </PageSection>
   );
 }
