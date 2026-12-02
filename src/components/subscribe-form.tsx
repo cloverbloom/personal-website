@@ -1,9 +1,61 @@
 "use client";
 
 import { Mail } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { GlassNotification } from "@/components/ui/glass-notification";
+
+function MailIcon() {
+  return (
+    <span className="grid place-items-center bg-[#2154D6] text-white">
+      <Mail aria-hidden="true" className="size-5" strokeWidth={2.25} />
+    </span>
+  );
+}
+
+function SuccessBanners() {
+  const [second, setSecond] = useState(false);
+  const [slot, setSlot] = useState(0);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const id = window.setTimeout(() => setSecond(true), media.matches ? 0 : 700);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  return (
+    <div className="mx-auto w-full max-w-sm" style={{ paddingBottom: second && slot ? slot + 8 : 0 }}>
+      <div className="grid">
+        {second ? (
+          <div
+            ref={(node) => {
+              if (!node) return;
+              const height = node.offsetHeight;
+              setSlot((current) => (current === height ? current : height));
+            }}
+            className="glass-notification-drop relative z-10 col-start-1 row-start-1"
+          >
+            <Note>Can&apos;t wait to share what I&apos;ve been working on.</Note>
+          </div>
+        ) : null}
+        <div
+          className="signup-banner-nudge glass-notification-drop col-start-1 row-start-1 transition-transform duration-500 ease-[cubic-bezier(0.34,1.25,0.64,1)]"
+          style={second && slot ? { transform: `translateY(${slot + 8}px)` } : undefined}
+        >
+          <Note>Success.</Note>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Note({ children }: { children: string }) {
+  return (
+    <GlassNotification icon={<MailIcon />} title="subscribed" time="now">
+      {children}
+    </GlassNotification>
+  );
+}
 
 export function SubscribeForm() {
   const [email, setEmail] = useState("");
@@ -65,19 +117,9 @@ export function SubscribeForm() {
         </button>
       </form>
 
-      {message && tone === "success" ? (
+      {tone === "success" ? (
         <div className="flex justify-center">
-          <GlassNotification
-            icon={
-              <span className="grid place-items-center bg-[#2154D6] text-white">
-                <Mail aria-hidden="true" className="size-5" strokeWidth={2.25} />
-              </span>
-            }
-            title="subscribed"
-            time="now"
-          >
-            {message}
-          </GlassNotification>
+          <SuccessBanners />
         </div>
       ) : null}
       {message && tone === "error" ? <p className="paragraph text-center">{message}</p> : null}
