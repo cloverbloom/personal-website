@@ -67,26 +67,33 @@ export function VaultMemory({ memory, fontVariable }: { memory: VaultMemoryModel
         <div className={`${styles.pane} ${styles.dump}`}>
           <div className={styles.caption}>memory</div>
           <div className={styles.scroll} role="group" aria-label="memory">
-            <div className={`${styles.hex} ${styles.head}`}>{memory.header}</div>
             {memory.blocks.map((block) => {
               const isSelected = block.id === selected?.id;
               return (
-                <div key={block.id}>
-                  {block.rows.map((text, rowIndex) => (
-                    <button
-                      key={`${block.id}-${rowIndex}`}
-                      id={rowIndex === 0 ? `vault-block-${block.id}` : undefined}
-                      type="button"
-                      data-vault-row=""
-                      className={`${styles.hex} ${styles.row} ${isSelected ? styles.sel : ""}`}
-                      aria-pressed={isSelected}
-                      aria-label={rowIndex === 0 ? `${block.register} ${block.ascii}` : `${block.register} continued`}
-                      onClick={() => setSelectedId(block.id)}
-                    >
-                      {text}
-                    </button>
-                  ))}
-                  {block.skipAfter ? <div className={`${styles.hex} ${styles.skip}`}>{block.skipAfter}</div> : null}
+                <div key={block.id} className={`${styles.row} ${isSelected ? styles.sel : ""}`}>
+                  <button
+                    id={`vault-block-${block.id}`}
+                    type="button"
+                    data-vault-row=""
+                    className={styles.hit}
+                    aria-pressed={isSelected}
+                    aria-label={`${block.register} ${block.ascii}`}
+                    onClick={() => setSelectedId(block.id)}
+                  >
+                    <span className={styles.reg}>{block.register}</span>
+                    <span>{block.ascii}</span>
+                  </button>
+                  <a
+                    href={block.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setSelectedId(block.id)}
+                  >
+                    {block.linkLabel}
+                  </a>
+                  <span className={styles.fill} aria-hidden="true">
+                    {block.filler}
+                  </span>
                 </div>
               );
             })}

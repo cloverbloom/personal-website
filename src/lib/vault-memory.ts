@@ -1,9 +1,7 @@
 import type { CheckIn } from "@/data/check-ins";
 
 const BLOCK_BYTES = 32;
-const ROW_BYTES = 16;
 const ID_OFFSET = 0x14;
-const LABEL_WIDTH = 10;
 
 const MONTHS: Record<string, number> = {
   january: 1,
@@ -31,13 +29,12 @@ export type VaultMemoryBlock = {
   href: string;
   linkLabel: string;
   ascii: string;
+  /** Repeated hex of this entry, clipped in the row as visual filler. */
+  filler: string;
   fields: VaultMemoryField[];
-  rows: [string, string];
-  skipAfter: string | null;
 };
 
 export type VaultMemoryModel = {
-  header: string;
   blocks: VaultMemoryBlock[];
 };
 
@@ -51,12 +48,14 @@ function hexByte(value: number): string {
   return (value & 0xff).toString(16).padStart(2, "0");
 }
 
-function hex8(value: number): string {
-  return (value >>> 0).toString(16).padStart(8, "0");
+/** Enough repeats to paint a wide row; CSS clips whatever does not fit. */
+function fillerFromBytes(bytes: Uint8Array): string {
+  const line = Array.from(bytes, (value) => hexByte(value)).join(" ");
+  return `${line} `.repeat(16).trimEnd();
 }
 
-function asciiGlyph(value: number): string {
-  return value >= 0x20 && value <= 0x7e ? String.fromCharCode(value) : ".";
+function hex8(value: number): string {
+  return (value >>> 0).toString(16).padStart(8, "0");
 }
 
 function asciiBytes(text: string): Uint8Array {
@@ -76,25 +75,6 @@ function readCString(bytes: Uint8Array, offset = 0): string {
     if (value >= 0x20 && value <= 0x7e) out += String.fromCharCode(value);
   }
   return out;
-}
-
-function formatHexGroups(bytes: Uint8Array, offset: number): string {
-  const tokens = Array.from({ length: ROW_BYTES }, (_, index) => hexByte(bytes[offset + index] ?? 0));
-  return `${tokens.slice(0, 8).join(" ")}  ${tokens.slice(8).join(" ")}`;
-}
-
-function formatAscii(bytes: Uint8Array, offset: number): string {
-  return Array.from({ length: ROW_BYTES }, (_, index) => asciiGlyph(bytes[offset + index] ?? 0)).join("");
-}
-
-function formatLine(label: string, bytes: Uint8Array, offset: number): string {
-  return `${label.padEnd(LABEL_WIDTH, " ")}${formatHexGroups(bytes, offset)}  ${formatAscii(bytes, offset)}`;
-}
-
-function headerLine(): string {
-  const tokens = Array.from({ length: ROW_BYTES }, (_, index) => index.toString(16).toUpperCase().padStart(2, "0"));
-  const hex = `${tokens.slice(0, 8).join(" ")}  ${tokens.slice(8).join(" ")}`;
-  return `${"reg".padEnd(LABEL_WIDTH, " ")}${hex}  0123456789abcdef`;
 }
 
 function memoryTitle(title: string): string {
@@ -168,58 +148,35 @@ function encodeBlock(title: string, minutes: number, videoId: string): Uint8Arra
   return bytes;
 }
 
-function skipText(address: number, nextAddress: number): string | null {
-  const start = address + BLOCK_BYTES;
-  const end = nextAddress - 1;
-  if (end < start) return null;
-  return `*  ${hex8(start)} .. ${hex8(end)}  skipped`;
-}
-
 export function buildVaultMemory(checkIns: readonly CheckIn[]): VaultMemoryModel {
-  const encoded = checkIns.map((checkIn, index) => {
-    const title = memoryTitle(checkIn.title);
-    const minutes = minutesOf(checkIn);
-    const videoId = videoIdOf(checkIn.href);
-    const bytes = encodeBlock(title, minutes, videoId);
-    const address = addressOf(checkIn, checkIn.title);
-    const ascii = readCString(bytes);
-    const register = `r${String(index).padStart(2, "0")}`;
-    const href = videoId ? `https://youtu.be/${videoId}` : checkIn.href;
-    const linkLabel = videoId ? `youtu.be/${videoId}` : checkIn.href.replace(/^https?:\/\//, "");
-    const storedMinutes = bytes[bytes.indexOf(0) + 1] ?? minutes;
-
-    return {
-      id: `check-in-${index}`,
-      register,
-      href,
-      linkLabel,
-      ascii,
-      address,
-      fields: [
-        { key: "register", value: register },
-        { key: "symbol", value: symbolOf(ascii) },
-        { key: "addr", value: `0x${hex8(address)}` },
-        { key: "size", value: "20h  (32 bytes)" },
-        { key: "duration", value: `${hexByte(storedMinutes)}  \u00b7  ${storedMinutes}m` },
-        { key: "type", value: "check-in" },
-      ],
-      rows: [formatLine(register, bytes, 0), formatLine(" \u00b7", bytes, ROW_BYTES)] as [string, string],
-    };
-  });
-
   return {
-    header: headerLine(),
-    blocks: encoded.map((block, index) => {
-      const next = encoded[index + 1];
+    blocks: checkIns.map((checkIn, index) => {
+      const title = memoryTitle(checkIn.title);
+      const minutes = minutesOf(checkIn);
+      const videoId = videoIdOf(checkIn.href);
+      const bytes = encodeBlock(title, minutes, videoId);
+      const address = addressOf(checkIn, checkIn.title);
+      const ascii = readCString(bytes);
+      const register = `r${String(index).padStart(2, "0")}`;
+      const href = videoId ? `https://youtu.be/${videoId}` : checkIn.href;
+      const linkLabel = videoId ? `youtu.be/${videoId}` : checkIn.href.replace(/^https?:\/\//, "");
+      const storedMinutes = bytes[bytes.indexOf(0) + 1] ?? minutes;
+
       return {
-        id: block.id,
-        register: block.register,
-        href: block.href,
-        linkLabel: block.linkLabel,
-        ascii: block.ascii,
-        fields: block.fields,
-        rows: block.rows,
-        skipAfter: next ? skipText(block.address, next.address) : null,
+        id: `check-in-${index}`,
+        register,
+        href,
+        linkLabel,
+        ascii,
+        filler: fillerFromBytes(bytes),
+        fields: [
+          { key: "register", value: register },
+          { key: "symbol", value: symbolOf(ascii) },
+          { key: "addr", value: `0x${hex8(address)}` },
+          { key: "size", value: "20h  (32 bytes)" },
+          { key: "duration", value: `${hexByte(storedMinutes)}  \u00b7  ${storedMinutes}m` },
+          { key: "type", value: "check-in" },
+        ],
       };
     }),
   };

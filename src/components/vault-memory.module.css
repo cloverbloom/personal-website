@@ -66,31 +66,34 @@
 }
 
 .scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overflow: hidden;
 }
 
-.hex,
 .inspLine {
   white-space: pre;
   font-variant-ligatures: none;
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
-.head {
-  opacity: 0.7;
-  margin-bottom: 0.4em;
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 2ch;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0 1.6ch;
+  color: inherit;
+  white-space: nowrap;
 }
 
-.row {
-  display: block;
-  width: max-content;
-  min-width: 100%;
+.hit {
+  display: flex;
+  align-items: baseline;
+  gap: 2ch;
   margin: 0;
-  padding: 0 1.6ch;
+  padding: 0;
   border: 0;
-  box-sizing: border-box;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -98,10 +101,33 @@
   text-align: left;
   cursor: pointer;
   appearance: none;
+  flex: 0 0 auto;
 }
 
-.row:focus {
+.row > a {
+  flex: 0 0 auto;
+}
+
+.fill {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  color: rgba(33, 84, 214, 0.38);
+  pointer-events: none;
+}
+
+.row.sel .fill {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hit:focus {
   outline: none;
+}
+
+.reg {
+  flex: 0 0 3ch;
 }
 
 .row:hover:not(.sel) {
@@ -111,12 +137,6 @@
 .row.sel {
   background: var(--blue);
   color: #fff;
-}
-
-.skip {
-  opacity: 0.42;
-  margin: 0.15em 0;
-  padding: 0 1.6ch;
 }
 
 .inspLine {

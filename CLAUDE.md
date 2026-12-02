@@ -49,7 +49,7 @@ src/
 │   ├── page-section.tsx        # Shared page width and title
 │   ├── subscribe-form.tsx      # Client form for /api/subscribe
 │   ├── homepage-photo.tsx      # Client in-view animation
-│   ├── vault-memory.tsx        # Client memory hex dump for /vault
+│   ├── vault-memory.tsx        # Client memory list and inspector for /vault
 │   └── ui/breadcrumb.tsx
 ├── data/
 │   ├── navigation.ts           # Nav labels and hrefs. Journaling stays commented out.
