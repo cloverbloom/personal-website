@@ -4,49 +4,20 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Photo } from "@/data/photos";
-import { layoutPhotos, type PlacedPhoto } from "@/lib/photo-layout";
+import { columnStacks } from "@/lib/photo-layout";
 
-function tileSizes(
-  layout: (typeof layouts)[number],
-  tile: PlacedPhoto,
-): string {
-  if (layout.columns === 2) {
-    return tile.width > 0.4 ? "(min-width: 1024px) 50vw, 100vw" : layout.sizes;
-  }
-  if (tile.width > 0.22) {
-    return layout.columns === 6
-      ? "(min-width: 1280px) 22vw, 1px"
-      : "(min-width: 1280px) 1px, (min-width: 1024px) 28vw, 1px";
-  }
-  return layout.sizes;
-}
-
-/**
- * Desktop wall matches the vault memory listing, not the outer site container.
- * That panel is the content box minus the 300px inspector and the 24px gap.
- * Gap fractions keep the original ~0.018 gutter in pixels on that narrower wall.
- */
-const layouts = [
-  { columns: 2, className: "lg:hidden", sizes: "(min-width: 1024px) 1px, 50vw", gap: 0.018, caption: 0.05 },
-  {
-    columns: 5,
-    className: "hidden lg:block xl:hidden w-[calc(100%-324px)]",
-    sizes: "(min-width: 1280px) 1px, (min-width: 1024px) 16vw, 1px",
-    gap: 0.0272,
-    caption: 0.028,
-  },
-  {
-    columns: 6,
-    className: "hidden xl:block w-[calc(100%-324px)]",
-    sizes: "(min-width: 1280px) 11vw, 1px",
-    gap: 0.0245,
-    caption: 0.022,
-  },
+const walls = [
+  { columns: 1, className: "lg:hidden", sizes: "(min-width: 1024px) 1px, 100vw" },
+  { columns: 3, className: "hidden lg:block", sizes: "(min-width: 1024px) 30vw, 1px" },
 ] as const;
 
 export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
   const [active, setActive] = useState<Photo | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const columns = useMemo(
+    () => walls.map((wall) => ({ ...wall, stacks: columnStacks(photos, wall.columns) })),
+    [photos],
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -59,35 +30,26 @@ export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
     };
   }, [active]);
 
-  const walls = useMemo(
-    () =>
-      layouts.map((layout) => ({
-        ...layout,
-        placed: layoutPhotos(photos, layout.columns, { gap: layout.gap, caption: layout.caption }),
-      })),
-    [photos],
-  );
-
   return (
     <>
-      {walls.map((layout) => {
-        const placed = layout.placed;
-        return (
-          <div key={layout.columns} className={layout.className}>
-            <div className="relative w-full" style={{ aspectRatio: `1 / ${placed.height}` }}>
-              {placed.tiles.map((tile) => (
-                <PhotoTile
-                  key={`${tile.photo.src}-${tile.index}`}
-                  tile={tile}
-                  wallHeight={placed.height}
-                  sizes={tileSizes(layout, tile)}
-                  onOpen={setActive}
-                />
-              ))}
-            </div>
+      {columns.map((wall) => (
+        <div key={wall.columns} className={wall.className}>
+          <div className="flex items-start gap-3">
+            {wall.stacks.map((stack, index) => (
+              <div key={index} className="flex min-w-0 flex-1 flex-col gap-3">
+                {stack.map((photo) => (
+                  <PhotoTile
+                    key={photo.src}
+                    photo={photo}
+                    sizes={wall.sizes}
+                    onOpen={setActive}
+                  />
+                ))}
+              </div>
+            ))}
           </div>
-        );
-      })}
+        </div>
+      ))}
 
       <dialog
         ref={dialogRef}
@@ -105,10 +67,7 @@ export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
             >
               close
             </button>
-            <div
-              className="relative h-[82vh] w-[90vw]"
-              onClick={(event) => event.stopPropagation()}
-            >
+            <div className="relative h-[82vh] w-[90vw]" onClick={(event) => event.stopPropagation()}>
               <Image
                 src={active.src}
                 alt={active.alt}
@@ -126,34 +85,20 @@ export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
 }
 
 function PhotoTile({
-  tile,
-  wallHeight,
+  photo,
   sizes,
   onOpen,
 }: {
-  tile: PlacedPhoto;
-  wallHeight: number;
+  photo: Photo;
   sizes: string;
   onOpen: (photo: Photo) => void;
 }) {
-  const { photo } = tile;
-  const imageShare = tile.height === 0 ? 1 : tile.imageHeight / tile.height;
-  const captionShare = 1 - imageShare;
-
   return (
-    <figure
-      className="absolute"
-      style={{
-        left: `${tile.left * 100}%`,
-        top: `${(tile.top / wallHeight) * 100}%`,
-        width: `${tile.width * 100}%`,
-        height: `${(tile.height / wallHeight) * 100}%`,
-      }}
-    >
+    <figure>
       <button
         type="button"
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-md border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2154D6]"
-        style={{ height: `${imageShare * 100}%` }}
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-sm border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2154D6]"
+        style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
         onClick={() => onOpen(photo)}
         aria-label={`enlarge ${photo.alt}`}
       >
@@ -165,7 +110,7 @@ function PhotoTile({
           className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
         />
       </button>
-      <Caption photo={photo} share={captionShare} />
+      <Caption photo={photo} />
     </figure>
   );
 }
@@ -174,19 +119,19 @@ const captionFont = {
   fontFamily: "var(--font-ibm-plex-mono), ui-monospace, monospace",
 } as const;
 
-function Caption({ photo, share }: { photo: Photo; share: number }) {
-  const className = "flex items-end gap-3 overflow-hidden text-[11px] lowercase leading-4 text-neutral-800";
+function Caption({ photo }: { photo: Photo }) {
+  const className = "mt-1 flex gap-3 overflow-hidden text-[11px] lowercase leading-4 text-neutral-800";
 
   if (photo.description) {
     return (
-      <figcaption className={className} style={{ ...captionFont, height: `${share * 100}%` }}>
+      <figcaption className={className} style={captionFont}>
         <span className="truncate">{photo.description}</span>
       </figcaption>
     );
   }
 
   return (
-    <figcaption className={`${className} justify-between`} style={{ ...captionFont, height: `${share * 100}%` }}>
+    <figcaption className={`${className} justify-between`} style={captionFont}>
       <span className="truncate">{photo.location}</span>
       <span className="shrink-0">{photo.date}</span>
     </figcaption>
