@@ -112,8 +112,8 @@ export function VaultMemory({ memory, fontVariable }: { memory: VaultMemoryModel
               </div>
             ))}
             <div className={styles.inspGap} />
-            <div className={styles.inspK}>ascii</div>
-            <div className={styles.inspV}>{selected.ascii}</div>
+            <div className={styles.inspK}>title</div>
+            <div className={`${styles.inspV} ${styles.inspTitle}`}>{selected.title}</div>
             <div className={styles.inspGap} />
             <div className={styles.inspK}>link</div>
             <div className={styles.inspV}>
