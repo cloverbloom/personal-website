@@ -29,6 +29,8 @@ export type VaultMemoryBlock = {
   href: string;
   linkLabel: string;
   ascii: string;
+  /** Repeated hex of this entry, clipped in the row as visual filler. */
+  filler: string;
   fields: VaultMemoryField[];
 };
 
@@ -44,6 +46,12 @@ export const MEMORY_NOTES = [
 
 function hexByte(value: number): string {
   return (value & 0xff).toString(16).padStart(2, "0");
+}
+
+/** Enough repeats to paint a wide row; CSS clips whatever does not fit. */
+function fillerFromBytes(bytes: Uint8Array): string {
+  const line = Array.from(bytes, (value) => hexByte(value)).join(" ");
+  return `${line} `.repeat(16).trimEnd();
 }
 
 function hex8(value: number): string {
@@ -160,6 +168,7 @@ export function buildVaultMemory(checkIns: readonly CheckIn[]): VaultMemoryModel
         href,
         linkLabel,
         ascii,
+        filler: fillerFromBytes(bytes),
         fields: [
           { key: "register", value: register },
           { key: "symbol", value: symbolOf(ascii) },

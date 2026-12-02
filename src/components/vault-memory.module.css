@@ -66,8 +66,7 @@
 }
 
 .scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overflow: hidden;
 }
 
 .inspLine {
@@ -80,8 +79,8 @@
   display: flex;
   align-items: baseline;
   gap: 2ch;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 0 1.6ch;
   color: inherit;
@@ -102,6 +101,25 @@
   text-align: left;
   cursor: pointer;
   appearance: none;
+  flex: 0 0 auto;
+}
+
+.row > a {
+  flex: 0 0 auto;
+}
+
+.fill {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  color: rgba(33, 84, 214, 0.38);
+  pointer-events: none;
+}
+
+.row.sel .fill {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .hit:focus {

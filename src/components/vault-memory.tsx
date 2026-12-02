@@ -91,6 +91,9 @@ export function VaultMemory({ memory, fontVariable }: { memory: VaultMemoryModel
                   >
                     {block.linkLabel}
                   </a>
+                  <span className={styles.fill} aria-hidden="true">
+                    {block.filler}
+                  </span>
                 </div>
               );
             })}
