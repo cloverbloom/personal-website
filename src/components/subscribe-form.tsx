@@ -65,7 +65,7 @@ export function SubscribeForm() {
       {message && tone === "success" ? (
         <p
           role="status"
-          className="paragraph rounded-lg border border-[#2154D6]/20 bg-[#2154D6]/10 px-4 py-3 text-[#2154D6]"
+          className="paragraph mx-auto w-fit max-w-full rounded-lg bg-[#2154D6]/10 px-3 py-1.5 text-center text-[#2154D6]"
         >
           {message}
         </p>
