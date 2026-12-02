@@ -10,6 +10,7 @@ export const navItems: NavItem[] = [
   { href: "/youtube", label: "youtube" },
   { href: "/newsletter", label: "newsletter" },
   { href: "/projects", label: "projects" },
+  { href: "/photos", label: "photos" },
   { href: "/vault", label: "vault" },
   // { href: "/journaling", label: "journaling" },
 ];

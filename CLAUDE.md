@@ -25,7 +25,7 @@ This is Garrett Nelson's personal website: **Next.js 16 + React 19 + TypeScript*
 - **Motion**: `framer-motion`, used only for the homepage photo.
 - **Deployment**: Vercel. There is no Cloudflare or OpenNext adapter.
 
-The nav is home, youtube, newsletter, projects, and vault, in that order. Visible nav labels and page headings are lowercase in the source. Vault is a personal archive of check-ins, not a main section. `/journaling` stays on disk and out of the nav. `/check-ins` permanently redirects to `/vault`. `/emails` permanently redirects to `/newsletter`.
+The nav is home, youtube, newsletter, projects, photos, and vault, in that order. Visible nav labels and page headings are lowercase in the source. Vault is a personal archive of check-ins, not a main section. `/journaling` stays on disk and out of the nav. `/check-ins` permanently redirects to `/vault`. `/emails` permanently redirects to `/newsletter`.
 
 ### Where to edit content
 
@@ -40,6 +40,7 @@ src/
 │   ├── newsletter/page.tsx     # Archive of sent newsletters. No signup form.
 │   ├── vault/page.tsx          # Personal archive. Renders the memory view.
 │   ├── projects/page.tsx       # Projects
+│   ├── photos/page.tsx         # Photo grid. Empty until src/data/photos.ts has entries.
 │   ├── journaling/page.tsx     # Journaling (not linked in the nav)
 │   ├── api/subscribe/route.ts  # Kit signup. Keep KIT_API_KEY and KIT_FORM_ID.
 │   └── globals.css             # Theme tokens and typography utilities
@@ -56,6 +57,7 @@ src/
 │   ├── youtube.ts              # Regular videos only. Optional date. Channel URL lives here too.
 │   ├── check-ins.ts            # Check-in videos. Optional date (YYYY-MM-DD) and duration.
 │   ├── newsletter.ts           # Sent newsletters as links. Starts empty.
+│   ├── photos.ts               # Photos. src, alt, optional caption and date. Starts empty.
 │   └── projects.ts             # Projects. Optional one-line description.
 ├── assets/images/              # Imported images (photo, signature)
 └── lib/
@@ -63,7 +65,7 @@ src/
     └── vault-memory.ts         # Encodes check-ins into the vault memory view
 ```
 
-To add a regular video, append `{ title, href, date? }` to `videos` in `src/data/youtube.ts`. Check-ins do not go there. To add a check-in, append `{ title, href, date?, duration? }` to `checkIns` in `src/data/check-ins.ts`. `date` is `YYYY-MM-DD` and `duration` is a label such as `10m`; `/vault` encodes both into the memory view. To add a sent newsletter, append `{ title, href, date? }` to `newsletters` in `src/data/newsletter.ts`. To add a project, append `{ name, href, description? }` to `projects` in `src/data/projects.ts`. Do not invent entries.
+To add a regular video, append `{ title, href, date? }` to `videos` in `src/data/youtube.ts`. Check-ins do not go there. To add a check-in, append `{ title, href, date?, duration? }` to `checkIns` in `src/data/check-ins.ts`. `date` is `YYYY-MM-DD` and `duration` is a label such as `10m`; `/vault` encodes both into the memory view. To add a sent newsletter, append `{ title, href, date? }` to `newsletters` in `src/data/newsletter.ts`. To add a photo, append `{ src, alt, caption?, date? }` to `photos` in `src/data/photos.ts`. `src` is a path in `public/`, such as `/photos/name.jpg`. To add a project, append `{ name, href, description? }` to `projects` in `src/data/projects.ts`. Do not invent entries.
 
 Each page exports its own `title` and `description`. The root layout title template turns a page title of `youtube` into `youtube · garrett nelson`.
 
