@@ -28,6 +28,8 @@ export type VaultMemoryBlock = {
   register: string;
   href: string;
   linkLabel: string;
+  /** Full check-in title shown on the memory row. */
+  title: string;
   ascii: string;
   /** Repeated hex of this entry, clipped in the row as visual filler. */
   filler: string;
@@ -167,10 +169,12 @@ export function buildVaultMemory(checkIns: readonly CheckIn[]): VaultMemoryModel
         register,
         href,
         linkLabel,
+        title,
         ascii,
         filler: fillerFromBytes(bytes),
         fields: [
           { key: "register", value: register },
+          { key: "date", value: checkIn.date ?? "" },
           { key: "symbol", value: symbolOf(ascii) },
           { key: "addr", value: `0x${hex8(address)}` },
           { key: "size", value: "20h  (32 bytes)" },

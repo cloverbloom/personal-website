@@ -77,11 +77,11 @@ export function VaultMemory({ memory, fontVariable }: { memory: VaultMemoryModel
                     data-vault-row=""
                     className={styles.hit}
                     aria-pressed={isSelected}
-                    aria-label={`${block.register} ${block.ascii}`}
+                    aria-label={`${block.register} ${block.title}`}
                     onClick={() => setSelectedId(block.id)}
                   />
                   <span className={styles.reg}>{block.register}</span>
-                  <span className={styles.title}>{block.ascii}</span>
+                  <span className={styles.title}>{block.title}</span>
                   <a
                     href={block.href}
                     target="_blank"
