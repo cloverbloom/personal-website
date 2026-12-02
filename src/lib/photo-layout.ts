@@ -35,7 +35,7 @@ function round(n: number): number {
 function desiredSpan(photo: Photo, columns: number, seed: number): number {
   if (columns < 2 || photo.size === "sm") return 1;
   if (photo.size === "lg") return 2;
-  const landscape = photo.width >= photo.height;
+  const landscape = photo.width > photo.height;
   if (!landscape) return 1;
   if (columns >= 3 && seed % 4 === 0) return 2;
   if (columns === 2 && seed % 5 === 0) return 2;

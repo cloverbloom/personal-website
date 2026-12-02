@@ -6,10 +6,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Photo } from "@/data/photos";
 import { layoutPhotos, type PlacedPhoto } from "@/lib/photo-layout";
 
+function tileSizes(
+  layout: (typeof layouts)[number],
+  tile: PlacedPhoto,
+): string {
+  if (layout.columns === 2) {
+    return tile.width > 0.4 ? "(min-width: 1024px) 50vw, 100vw" : layout.sizes;
+  }
+  if (tile.width > 0.22) {
+    return layout.columns === 6
+      ? "(min-width: 1280px) 30vw, 1px"
+      : "(min-width: 1280px) 1px, (min-width: 1024px) 36vw, 1px";
+  }
+  return layout.sizes;
+}
+
 const layouts = [
   { columns: 2, className: "lg:hidden", sizes: "(min-width: 1024px) 1px, 50vw" },
-  { columns: 3, className: "hidden lg:block xl:hidden", sizes: "(min-width: 1280px) 1px, (min-width: 1024px) 34vw, 1px" },
-  { columns: 4, className: "hidden xl:block", sizes: "(min-width: 1280px) 25vw, 1px" },
+  { columns: 5, className: "hidden lg:block xl:hidden", sizes: "(min-width: 1280px) 1px, (min-width: 1024px) 18vw, 1px" },
+  { columns: 6, className: "hidden xl:block", sizes: "(min-width: 1280px) 14vw, 1px" },
 ] as const;
 
 export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
@@ -48,7 +63,7 @@ export function PhotoWall({ photos }: { photos: readonly Photo[] }) {
                   key={`${tile.photo.src}-${tile.index}`}
                   tile={tile}
                   wallHeight={placed.height}
-                  sizes={tile.width > 0.4 ? "(min-width: 1024px) 50vw, 100vw" : layout.sizes}
+                  sizes={tileSizes(layout, tile)}
                   onOpen={setActive}
                 />
               ))}
