@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Thanks for subscribing!",
+      message: "Success. Can't wait to share what I've been working on.",
     });
   } catch (error) {
     console.error("Subscription error:", error);

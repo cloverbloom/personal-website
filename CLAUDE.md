@@ -50,7 +50,7 @@ src/
 │   ├── page-section.tsx        # Shared page width and title
 │   ├── subscribe-form.tsx      # Client form for /api/subscribe
 │   ├── homepage-photo.tsx      # Client in-view animation
-│   ├── photo-wall.tsx          # Masonry photo wall and lightbox for /photos
+│   ├── photo-wall.tsx          # Static masonry photo wall for /photos
 │   ├── vault-memory.tsx        # Client memory list and inspector for /vault
 │   └── ui/breadcrumb.tsx
 ├── data/
