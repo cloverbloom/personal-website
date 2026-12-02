@@ -38,7 +38,7 @@ src/
 │   ├── page.tsx                # Home copy and the Kit signup form
 │   ├── youtube/page.tsx        # Regular videos and the channel link
 │   ├── newsletter/page.tsx     # Archive of sent newsletters. No signup form.
-│   ├── vault/page.tsx          # Personal archive of check-ins
+│   ├── vault/page.tsx          # Personal archive. Renders the memory view.
 │   ├── projects/page.tsx       # Projects
 │   ├── journaling/page.tsx     # Journaling (not linked in the nav)
 │   ├── api/subscribe/route.ts  # Kit signup. Keep KIT_API_KEY and KIT_FORM_ID.
@@ -49,18 +49,21 @@ src/
 │   ├── page-section.tsx        # Shared page width and title
 │   ├── subscribe-form.tsx      # Client form for /api/subscribe
 │   ├── homepage-photo.tsx      # Client in-view animation
+│   ├── vault-memory.tsx        # Client memory hex dump for /vault
 │   └── ui/breadcrumb.tsx
 ├── data/
 │   ├── navigation.ts           # Nav labels and hrefs. Journaling stays commented out.
 │   ├── youtube.ts              # Regular videos only. Optional date. Channel URL lives here too.
-│   ├── check-ins.ts            # Check-in videos, rendered on /vault.
+│   ├── check-ins.ts            # Check-in videos. Optional date (YYYY-MM-DD) and duration.
 │   ├── newsletter.ts           # Sent newsletters as links. Starts empty.
 │   └── projects.ts             # Projects. Optional one-line description.
 ├── assets/images/              # Imported images (photo, signature)
-└── lib/utils.ts
+└── lib/
+    ├── utils.ts
+    └── vault-memory.ts         # Encodes check-ins into the vault memory view
 ```
 
-To add a regular video, append `{ title, href, date? }` to `videos` in `src/data/youtube.ts`. Check-ins do not go there. To add a check-in, append `{ title, href, date? }` to `checkIns` in `src/data/check-ins.ts`. To add a sent newsletter, append `{ title, href, date? }` to `newsletters` in `src/data/newsletter.ts`. To add a project, append `{ name, href, description? }` to `projects` in `src/data/projects.ts`. Do not invent entries.
+To add a regular video, append `{ title, href, date? }` to `videos` in `src/data/youtube.ts`. Check-ins do not go there. To add a check-in, append `{ title, href, date?, duration? }` to `checkIns` in `src/data/check-ins.ts`. `date` is `YYYY-MM-DD` and `duration` is a label such as `10m`; `/vault` encodes both into the memory view. To add a sent newsletter, append `{ title, href, date? }` to `newsletters` in `src/data/newsletter.ts`. To add a project, append `{ name, href, description? }` to `projects` in `src/data/projects.ts`. Do not invent entries.
 
 Each page exports its own `title` and `description`. The root layout title template turns a page title of `youtube` into `youtube · garrett nelson`.
 
