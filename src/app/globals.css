@@ -99,6 +99,12 @@ a:hover {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --glass-tint: oklch(1 0 0 / 14%);
+  --glass-tint-frosted: oklch(1 0 0 / 42%);
+  --glass-rim: inset 1px 1px 0 -0.5px oklch(1 0 0 / 85%), inset -1px -1px 0 -0.5px oklch(1 0 0 / 55%), inset 0 0 0 0.5px oklch(1 0 0 / 40%), inset 0 0 12px -4px oklch(1 0 0 / 60%);
+  --glass-shadow: 0 1px 2px oklch(0 0 0 / 6%), 0 10px 32px -8px oklch(0 0 0 / 22%);
+  --glass-foreground: oklch(0.18 0.004 286);
+  --glass-highlight: oklch(1 0 0 / 62%);
 }
 
 .dark {
@@ -133,6 +139,17 @@ a:hover {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --glass-tint: oklch(0.2 0.004 286 / 22%);
+  --glass-tint-frosted: oklch(0.2 0.004 286 / 50%);
+  --glass-rim: inset 1px 1px 0 -0.5px oklch(1 0 0 / 45%), inset -1px -1px 0 -0.5px oklch(1 0 0 / 22%), inset 0 0 0 0.5px oklch(1 0 0 / 16%), inset 0 0 12px -4px oklch(1 0 0 / 22%);
+  --glass-shadow: 0 1px 2px oklch(0 0 0 / 20%), 0 12px 36px -8px oklch(0 0 0 / 50%);
+  --glass-foreground: oklch(0.98 0 0);
+  --glass-highlight: oklch(1 0 0 / 16%);
+}
+
+/* Tailwind v4 does not emit the stack's arbitrary group-hover transform (the % in 100%). */
+[data-slot="glass-notification-stack"]:hover > div {
+  transform: translateY(calc(var(--i) * (100% + 0.5rem)));
 }
 
 @layer base {

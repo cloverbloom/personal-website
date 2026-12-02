@@ -1,6 +1,9 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
+
+import { GlassNotification } from "@/components/ui/glass-notification";
 
 export function SubscribeForm() {
   const [email, setEmail] = useState("");
@@ -63,12 +66,19 @@ export function SubscribeForm() {
       </form>
 
       {message && tone === "success" ? (
-        <p
-          role="status"
-          className="paragraph mx-auto w-fit max-w-full rounded-lg bg-[#2154D6]/10 px-3 py-1.5 text-center text-[#2154D6]"
-        >
-          {message}
-        </p>
+        <div className="flex justify-center">
+          <GlassNotification
+            icon={
+              <span className="grid place-items-center bg-[#2154D6] text-white">
+                <Mail aria-hidden="true" className="size-5" strokeWidth={2.25} />
+              </span>
+            }
+            title="subscribed"
+            time="now"
+          >
+            {message}
+          </GlassNotification>
+        </div>
       ) : null}
       {message && tone === "error" ? <p className="paragraph text-center">{message}</p> : null}
     </>
