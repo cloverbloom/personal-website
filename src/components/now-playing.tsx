@@ -62,32 +62,33 @@ export function NowPlaying() {
   const live = item.status === "playing";
   const label = live ? "now playing" : "last played";
   const { track } = item;
+  const showArt = Boolean(track.artUrl) && !artFailed;
   const accessibleName = track.artist
     ? `${label}: ${track.name}, ${track.artist}. Listen on Spotify.`
     : `${label}: ${track.name}. Listen on Spotify.`;
 
   return (
-    <a
-      className="now-playing flex min-w-0 max-w-full flex-col gap-3 rounded-lg border border-gray-300 p-3"
-      href={track.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={accessibleName}
-      data-now-playing={item.status}
-    >
-      <span className="flex min-w-0 items-center gap-3">
-        {track.artUrl && !artFailed ? (
+    <>
+      <a
+        className="now-playing fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-30 flex w-[min(17.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-lg border p-2 sm:w-72 sm:gap-3 sm:p-2.5"
+        href={track.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={accessibleName}
+        data-now-playing={item.status}
+      >
+        {showArt ? (
           <Image
-            src={track.artUrl}
+            src={track.artUrl ?? ""}
             alt=""
-            width={48}
-            height={48}
-            className="size-12 shrink-0 rounded object-contain md:rounded-md"
+            width={56}
+            height={56}
+            className="size-12 shrink-0 rounded-md object-cover sm:size-14"
             onError={() => setArtFailed(true)}
           />
         ) : null}
-        <span className="min-w-0">
-          <span className="flex items-center gap-2 text-sm leading-none text-[#2154D6]">
+        <span className="min-w-0 flex-1">
+          <span className={`now-playing-label flex items-center gap-1.5 ${live ? "is-live" : ""}`}>
             {live ? (
               <span className="now-playing-bars" aria-hidden="true">
                 <span />
@@ -97,26 +98,17 @@ export function NowPlaying() {
             ) : null}
             {label}
           </span>
-          <span className="paragraph block truncate font-medium" title={track.name}>
+          <span className="now-playing-title" title={track.name}>
             {track.name}
           </span>
           {track.artist ? (
-            <span className="paragraph block truncate text-muted-foreground" title={track.artist}>
+            <span className="now-playing-artist" title={track.artist}>
               {track.artist}
             </span>
           ) : null}
         </span>
-      </span>
-      <span aria-hidden="true" className="block w-20">
-        <Image
-          src="/spotify/Full_Logo_Green_RGB.svg"
-          alt=""
-          width={80}
-          height={22}
-          unoptimized
-          className="h-auto w-20"
-        />
-      </span>
-    </a>
+      </a>
+      <div className="now-playing-spacer" aria-hidden="true" />
+    </>
   );
 }
