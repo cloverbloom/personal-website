@@ -70,7 +70,13 @@ export function NowPlaying() {
   return (
     <>
       <a
-        className="now-playing fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex w-[min(17.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-lg border p-2 sm:w-72 sm:gap-3 sm:p-2.5"
+        className="now-playing fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex w-[min(18rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-lg p-2.5"
+        style={{
+          backgroundColor: "#1c1c1c",
+          color: "#ffffff",
+          border: "none",
+          boxShadow: "0 8px 24px rgb(0 0 0 / 28%)",
+        }}
         href={track.href}
         target="_blank"
         rel="noopener noreferrer"
@@ -83,12 +89,16 @@ export function NowPlaying() {
             alt=""
             width={56}
             height={56}
-            className="size-12 shrink-0 rounded-md object-cover sm:size-14"
+            className="size-14 shrink-0 rounded-md object-cover"
+            style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.28)" }}
             onError={() => setArtFailed(true)}
           />
         ) : null}
         <span className="min-w-0 flex-1">
-          <span className={`now-playing-label flex items-center gap-1.5 ${live ? "is-live" : ""}`}>
+          <span
+            className={`now-playing-label flex items-center gap-1.5 ${live ? "is-live" : ""}`}
+            style={{ color: live ? "#2154D6" : "#8a8a8a" }}
+          >
             {live ? (
               <span className="now-playing-bars" aria-hidden="true">
                 <span />
@@ -98,11 +108,11 @@ export function NowPlaying() {
             ) : null}
             {label}
           </span>
-          <span className="now-playing-title" title={track.name}>
+          <span className="now-playing-title" title={track.name} style={{ color: "#ffffff" }}>
             {track.name}
           </span>
           {track.artist ? (
-            <span className="now-playing-artist" title={track.artist}>
+            <span className="now-playing-artist" title={track.artist} style={{ color: "#8a8a8a" }}>
               {track.artist}
             </span>
           ) : null}
