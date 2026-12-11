@@ -68,15 +68,15 @@ a:hover {
 
 a.now-playing,
 a.now-playing:hover {
-  --np-bg: var(--background);
-  --np-fg: var(--foreground);
-  --np-muted: var(--muted-foreground);
-  --np-border: var(--border);
+  --np-bg: oklch(0.205 0 0);
+  --np-fg: oklch(0.985 0 0);
+  --np-muted: oklch(0.708 0 0);
+  --np-border: oklch(1 0 0 / 14%);
   color: var(--np-fg);
   text-decoration: none;
   background: var(--np-bg);
   border-color: var(--np-border);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
 
 a.now-playing:hover {
@@ -124,25 +124,6 @@ a.now-playing:focus-visible {
 
 .now-playing-spacer {
   height: calc(6.5rem + env(safe-area-inset-bottom));
-}
-
-@media (prefers-color-scheme: dark) {
-  a.now-playing,
-  a.now-playing:hover {
-    --np-bg: oklch(0.205 0 0);
-    --np-fg: oklch(0.985 0 0);
-    --np-muted: oklch(0.708 0 0);
-    --np-border: oklch(1 0 0 / 14%);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
-  }
-}
-
-.dark a.now-playing,
-.dark a.now-playing:hover {
-  --np-bg: var(--card);
-  --np-fg: var(--card-foreground);
-  --np-muted: var(--muted-foreground);
-  --np-border: var(--border);
 }
 
 .now-playing-bars {

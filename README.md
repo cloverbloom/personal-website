@@ -37,7 +37,7 @@ SPOTIFY_REFRESH_TOKEN=
 
 ## Spotify now playing
 
-A small card in the bottom-left corner of every page shows the track Garrett is listening to. It uses Spotify's Personal-tier Web API, for this personal non-commercial site. The app owner needs Spotify Premium. The browser only talks to this site. The client secret and refresh token never leave the server.
+A small card in the bottom-right corner of every page shows the track Garrett is listening to. It uses Spotify's Personal-tier Web API, for this personal non-commercial site. The app owner needs Spotify Premium. The browser only talks to this site. The client secret and refresh token never leave the server.
 
 The widget polls every 20 seconds. The server reuses one Spotify response for that same stretch so visitors share a request instead of each calling Spotify.
 

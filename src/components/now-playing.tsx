@@ -70,7 +70,7 @@ export function NowPlaying() {
   return (
     <>
       <a
-        className="now-playing fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-30 flex w-[min(17.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-lg border p-2 sm:w-72 sm:gap-3 sm:p-2.5"
+        className="now-playing fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex w-[min(17.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-lg border p-2 sm:w-72 sm:gap-3 sm:p-2.5"
         href={track.href}
         target="_blank"
         rel="noopener noreferrer"
