@@ -37,7 +37,7 @@ SPOTIFY_REFRESH_TOKEN=
 
 ## Spotify now playing
 
-The home page shows the track Garrett is listening to. It uses Spotify's Personal-tier Web API, for this personal non-commercial site. The app owner needs Spotify Premium. The browser only talks to this site. The client secret and refresh token never leave the server.
+A small card in the bottom-right corner of every page shows the track Garrett is listening to. It uses Spotify's Personal-tier Web API, for this personal non-commercial site. The app owner needs Spotify Premium. The browser only talks to this site. The client secret and refresh token never leave the server.
 
 The widget polls every 20 seconds. The server reuses one Spotify response for that same stretch so visitors share a request instead of each calling Spotify.
 
@@ -56,7 +56,7 @@ Do this once on your computer. The dev server has to be on port 3000. Spotify co
 6. In the browser, open [http://127.0.0.1:3000/api/spotify/setup](http://127.0.0.1:3000/api/spotify/setup). Use `127.0.0.1`, not `localhost`.
 7. Approve access. The request only asks for what you're currently playing and what you recently played.
 8. The next page shows a refresh token. Copy it into `.env.local` as `SPOTIFY_REFRESH_TOKEN`. Leave that file uncommitted. Refreshing the page will not show it again, because the code from Spotify works once.
-9. Restart `npm run dev`. The home page shows the widget when something is playing, or the last track when nothing is.
+9. Restart `npm run dev`. The corner card shows the widget when something is playing, or the last track when nothing is.
 
 That setup page only answers on your computer while `npm run dev` is running. A deployed site returns "Not found" for it.
 

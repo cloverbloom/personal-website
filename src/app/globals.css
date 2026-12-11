@@ -68,9 +68,15 @@ a:hover {
 
 a.now-playing,
 a.now-playing:hover {
-  color: inherit;
+  --np-bg: oklch(0.205 0 0);
+  --np-fg: oklch(0.985 0 0);
+  --np-muted: oklch(0.708 0 0);
+  --np-border: oklch(1 0 0 / 14%);
+  color: var(--np-fg);
   text-decoration: none;
-  background: #fff;
+  background: var(--np-bg);
+  border-color: var(--np-border);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
 
 a.now-playing:hover {
@@ -80,6 +86,44 @@ a.now-playing:hover {
 a.now-playing:focus-visible {
   outline: 2px solid #2154D6;
   outline-offset: 2px;
+}
+
+.now-playing-label {
+  color: var(--np-muted);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.now-playing-label.is-live {
+  color: #2154D6;
+}
+
+.now-playing-title,
+.now-playing-artist {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.now-playing-title {
+  margin-top: 0.3rem;
+  color: var(--np-fg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.now-playing-artist {
+  margin-top: 0.1rem;
+  color: var(--np-muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.now-playing-spacer {
+  height: calc(6.5rem + env(safe-area-inset-bottom));
 }
 
 .now-playing-bars {

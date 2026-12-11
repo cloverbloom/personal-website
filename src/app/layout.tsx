@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
+import { NowPlaying } from "@/components/now-playing";
 import { SiteNav } from "@/components/site-nav";
 
 const geistSans = Geist({
@@ -35,6 +36,7 @@ export default function RootLayout({
           <SiteNav />
           {children}
         </div>
+        <NowPlaying />
       </body>
     </html>
   );
